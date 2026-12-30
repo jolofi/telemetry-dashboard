@@ -1,18 +1,14 @@
-# telemetry-dashboard
+# Wheel distance dashboard for the EEEBot
 
-Telemetry Dashboard
+A MATLAB App Designer app that shows how far each wheel of the EEEBot robot has travelled. University of Nottingham coursework.
 
-This repository contains a custom graphical user interface (GUI) engineered using MATLAB App Designer. I developed this software to enhance the diagnostic capabilities and operational monitoring of the EEEBot autonomous vehicle.
+## What it does
 
-The application interfaces directly with the physical hardware, providing a centralized control and monitoring station.
+- Reads lines containing a sample ID and the left and right encoder counts, either live over serial or from a saved text file
+- Converts the counts to distance in metres, using 360 counts per wheel turn and a 0.2042 m wheel circumference
+- Shows each distance on its own gauge and plots both as the data arrives
+- Compares the two sides and shows "Straight", "Turning LEFT" or "Turning RIGHT"
 
-Core Functionality
-- Hardware State Management: Uses interactive control toggles, specifically Start/Stop and Mode          switches, to control the vehicle.
-- Live Telemetry: Integrates dual telemetric gauges for quick hardware status checks.
-- Real Time Data Visualization: Programs dynamic UIAxes to generate visual plots of multi channel data   streams as the vehicle operates.
+## Running it
 
-Getting Started
-
-1. Download or clone this repository to your local machine.
-2. Open the app1.mlapp file using MATLAB App Designer.
-3. Run the application to launch the user interface.
+Open `app1.mlapp` in MATLAB App Designer. The serial port (COM4, 9600 baud) and the path to the text file are set in `StartButtonPushed`, so change them to match your computer first.
